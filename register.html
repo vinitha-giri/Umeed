@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Umeed</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            overflow-y: auto;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+            background-size: 400% 400%;
+            animation: gradient 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: floatUp 8s linear infinite;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 0.7; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        .register-box {
+            position: relative;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            width: 450px;
+            max-width: 90%;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 1.5s ease;
+            z-index: 1;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.9);
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 15px;
+        }
+
+        textarea {
+            border-radius: 15px;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 13px;
+            margin-left: 10px;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 25px;
+            border: none;
+            background: #ff69b4;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #ff1493;
+            transform: scale(1.02);
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .back-link {
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-align: left;
+            margin: 15px 0 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 5px;
+        }
+
+        .thingspeak-info {
+            background: rgba(0,0,0,0.2);
+            padding: 10px;
+            border-radius: 15px;
+            margin: 10px 0;
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .thingspeak-info i {
+            color: #ff69b4;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-box">
+        <h2>Create Account 🤰</h2>
+        <p style="margin-top: -10px; font-size: 14px;">Please fill all details carefully</p>
+
+        <div class="thingspeak-info">
+            <i class="fas fa-cloud-upload-alt"></i> Your data will be synced with ThingSpeak IoT
+            <br>
+            <small>Mother Channel: 3224547 | Baby Channel: 3230927</small>
+        </div>
+
+        <form onsubmit="handleRegister(event)">
+            <!-- Personal Information -->
+            <div class="section-title">👤 Personal Information</div>
+            
+            <div class="full-width">
+                <label>Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label>Age *</label>
+                    <input type="number" id="age" placeholder="Age" min="15" max="60" required>
+                </div>
+                <div>
+                    <label>Blood Group *</label>
+                    <select id="bloodGroup" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label>Email *</label>
+                    <input type="email" id="email" placeholder="Email address" required>
+                </div>
+                <div>
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label>Password *</label>
+                    <input type="password" id="password" placeholder="Min. 6 characters" minlength="6" required>
+                </div>
+                <div>
+                    <label>Confirm Password *</label>
+                    <input type="password" id="confirmPassword" placeholder="Re-enter password" minlength="6" required>
+                </div>
+            </div>
+
+            <!-- Pregnancy Information -->
+            <div class="section-title">🤰 Pregnancy Details</div>
+
+            <div class="form-grid">
+                <div>
+                    <label>Trimester *</label>
+                    <select id="trimester" required>
+                        <option value="" disabled selected>Select</option>
+                        <option value="1">First Trimester (0-12 weeks)</option>
+                        <option value="2">Second Trimester (13-26 weeks)</option>
+                        <option value="3">Third Trimester (27-40 weeks)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Gestational Week *</label>
+                    <input type="number" id="gestationalWeek" placeholder="Weeks (4-42)" min="4" max="42" required>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label>Expected Due Date</label>
+                    <input type="date" id="dueDate">
+                </div>
+                <div>
+                    <label>Gravida (Pregnancy No.)</label>
+                    <input type="number" id="gravida" placeholder="e.g., 1,2,3" min="1" max="10">
+                </div>
+            </div>
+
+            <!-- Location Information -->
+            <div class="section-title">📍 Location</div>
+
+            <div class="full-width">
+                <label>Your City *</label>
+                <input type="text" id="city" placeholder="e.g., Mumbai, Delhi" required>
+            </div>
+
+            <!-- Medical Information -->
+            <div class="section-title">💊 Medical Information</div>
+
+            <div class="full-width">
+                <label>Any existing medical conditions?</label>
+                <textarea id="medicalConditions" placeholder="E.g., Diabetes, Hypertension, Thyroid, etc. (Leave blank if none)"></textarea>
+            </div>
+
+            <div class="full-width">
+                <label>Current medications / supplements</label>
+                <textarea id="medications" placeholder="E.g., Iron, Calcium, Folic acid, etc."></textarea>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label>Height (cm)</label>
+                    <input type="number" id="height" placeholder="cm" step="0.1" min="100" max="220">
+                </div>
+                <div>
+                    <label>Weight (kg)</label>
+                    <input type="number" id="weight" placeholder="kg" step="0.1" min="30" max="200">
+                </div>
+            </div>
+
+            <!-- Emergency Contact -->
+            <div class="section-title">🆘 Emergency Contact</div>
+
+            <div class="form-grid">
+                <div>
+                    <label>Emergency Contact Name</label>
+                    <input type="text" id="emergencyName" placeholder="Full name">
+                </div>
+                <div>
+                    <label>Emergency Contact Phone</label>
+                    <input type="tel" id="emergencyPhone" placeholder="10-digit mobile" pattern="[0-9]{10}">
+                </div>
+            </div>
+
+            <div class="full-width">
+                <label>Relationship with emergency contact</label>
+                <input type="text" id="emergencyRelation" placeholder="e.g., Husband, Mother, Sister">
+            </div>
+
+            <button type="submit">Create Account & Connect to ThingSpeak 🌸</button>
+        </form>
+
+        <p style="margin-top: 15px;"><a href="login.html" class="back-link">← Back to Login</a></p>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 500);
+
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const bloodGroup = document.getElementById('bloodGroup').value;
+            const trimester = document.getElementById('trimester').value;
+            const gestationalWeek = document.getElementById('gestationalWeek').value;
+            const dueDate = document.getElementById('dueDate').value;
+            const city = document.getElementById('city').value || 'Mumbai';
+            
+            // Validation
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return false;
+            }
+
+            if (!/^\d{10}$/.test(phone)) {
+                alert("Please enter a valid 10-digit phone number");
+                return false;
+            }
+
+            // Validate gestational week based on trimester
+            if (trimester === "1" && (gestationalWeek < 4 || gestationalWeek > 12)) {
+                alert("For first trimester, gestational week should be between 4-12 weeks");
+                return false;
+            }
+            if (trimester === "2" && (gestationalWeek < 13 || gestationalWeek > 26)) {
+                alert("For second trimester, gestational week should be between 13-26 weeks");
+                return false;
+            }
+            if (trimester === "3" && (gestationalWeek < 27 || gestationalWeek > 42)) {
+                alert("For third trimester, gestational week should be between 27-42 weeks");
+                return false;
+            }
+
+            // Calculate due date if not provided
+            let finalDueDate = dueDate;
+            if (!finalDueDate) {
+                const today = new Date();
+                const daysToAdd = (40 - parseInt(gestationalWeek)) * 7;
+                const calculatedDue = new Date(today);
+                calculatedDue.setDate(today.getDate() + daysToAdd);
+                finalDueDate = calculatedDue.toISOString().split('T')[0];
+            }
+
+            // Save to localStorage
+            const userProfile = {
+                name: name,
+                age: parseInt(age),
+                email: email,
+                phone: phone,
+                bloodGroup: bloodGroup,
+                dueDate: finalDueDate,
+                location: city,
+                gestationalWeek: parseInt(gestationalWeek),
+                trimester: trimester,
+                registeredDate: new Date().toISOString(),
+                thingspeak: {
+                    motherChannel: '3224547',
+                    babyChannel: '3230927'
+                }
+            };
+            
+            localStorage.setItem('umeed_profile', JSON.stringify(userProfile));
+            
+            // Initialize empty data arrays
+            localStorage.setItem('umeed_kicks', '0');
+            localStorage.setItem('umeed_water', '0');
+            localStorage.setItem('umeed_moods', '[]');
+            localStorage.setItem('umeed_contractions', '[]');
+            localStorage.setItem('umeed_medications', '[]');
+            
+            // Show success message and redirect
+            alert('Registration successful! Welcome to Umeed 🌸');
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+
+</body>
+</html>
